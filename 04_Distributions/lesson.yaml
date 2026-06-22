@@ -1,0 +1,68 @@
+- Class: meta
+  Course: Modern ggplot2
+  Lesson: Distributions
+  Author: William Holmes
+  Type: Standard
+  Organization: Independent study
+  Version: 1.0.0
+- Class: text
+  Output: Distribution plots answer questions about shape, centre, spread, skew, tails,
+    and unusual observations. Bin width and smoothing choices can materially change
+    the story.
+- Class: cmd_question
+  Output: Create a histogram of highway fuel economy with binwidth = 2.
+  CorrectAnswer: ggplot(mpg, aes(hwy)) + geom_histogram(binwidth = 2)
+  AnswerTests: all_tests(plot_check(geoms = "bar", mappings = c(x = "hwy"), functions
+    = "geom_histogram"), layer_has("bar", "binwidth", 2))
+  Hint: Use geom_histogram(binwidth = 2).
+- Class: cmd_question
+  Output: Map drv to fill in the histogram and use position = "identity" with alpha
+    = 0.5 so groups overlap transparently.
+  CorrectAnswer: ggplot(mpg, aes(hwy, fill = drv)) + geom_histogram(binwidth = 2,
+    position = "identity", alpha = 0.5)
+  AnswerTests: all_tests(plot_check(geoms = "bar", mappings = c(x = "hwy", fill =
+    "drv")), layer_has("bar", "binwidth", 2), layer_has("bar", "alpha", 0.5))
+  Hint: Map fill = drv and set position = "identity", alpha = 0.5.
+- Class: text
+  Output: Overlapping histograms become difficult with many groups. Faceting or density
+    curves may communicate group differences more clearly.
+- Class: cmd_question
+  Output: Draw density curves for hwy, mapped to colour by drv, with linewidth = 1.
+  CorrectAnswer: ggplot(mpg, aes(hwy, colour = drv)) + geom_density(linewidth = 1)
+  AnswerTests: all_tests(plot_check(geoms = "density", mappings = c(x = "hwy", colour
+    = "drv")), layer_has("density", "linewidth", 1))
+  Hint: Use geom_density(linewidth = 1).
+- Class: cmd_question
+  Output: Compare hwy across vehicle classes with a boxplot.
+  CorrectAnswer: ggplot(mpg, aes(class, hwy)) + geom_boxplot()
+  AnswerTests: plot_check(geoms = "boxplot", mappings = c(x = "class", y = "hwy"))
+  Hint: Use ggplot(mpg, aes(class, hwy)) + geom_boxplot().
+- Class: cmd_question
+  Output: Add jittered raw observations to that boxplot. Use width = 0.15 and alpha
+    = 0.35.
+  CorrectAnswer: ggplot(mpg, aes(class, hwy)) + geom_boxplot(outlier.shape = NA) +
+    geom_jitter(width = 0.15, alpha = 0.35)
+  AnswerTests: all_tests(plot_check(geoms = c("boxplot", "point"), mappings = c(x
+    = "class", y = "hwy"), functions = "geom_jitter"), layer_has("boxplot", "outlier.shape",
+    NA), layer_has("point", "alpha", 0.35))
+  Hint: Suppress duplicate boxplot outliers, then add geom_jitter(width = 0.15, alpha
+    = 0.35).
+- Class: cmd_question
+  Output: Use a violin plot for the same variables and fill by class. Hide its redundant
+    legend.
+  CorrectAnswer: ggplot(mpg, aes(class, hwy, fill = class)) + geom_violin(show.legend
+    = FALSE)
+  AnswerTests: all_tests(plot_check(geoms = "violin", mappings = c(x = "class", y
+    = "hwy", fill = "class")), layer_has("violin", "show.legend", FALSE))
+  Hint: Use geom_violin(show.legend = FALSE).
+- Class: mult_question
+  Output: Which choice should always be reported or chosen deliberately for a histogram?
+  AnswerChoices: Bin width or number of bins;The default grey background;A regression
+    method;A polar coordinate system
+  CorrectAnswer: Bin width or number of bins
+  AnswerTests: value_is("Bin width or number of bins")
+  Hint: Bins determine the histogram's aggregation.
+- Class: text
+  Output: Boxplots efficiently summarize distributions; violins emphasize estimated
+    shape; raw points show sample size and structure. Layering them can be effective
+    when the result remains readable.

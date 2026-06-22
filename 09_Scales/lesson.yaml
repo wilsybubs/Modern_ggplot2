@@ -1,0 +1,73 @@
+- Class: meta
+  Course: Modern ggplot2
+  Lesson: Scales
+  Author: William Holmes
+  Type: Standard
+  Organization: Independent study
+  Version: 1.0.0
+- Class: text
+  Output: Every mapped aesthetic has a scale, whether or not you add one explicitly.
+    Scale functions control transformations, breaks, labels, limits, palettes, and
+    guide construction.
+- Class: cmd_question
+  Output: Plot gdpPercap against lifeExp for gap_2007 and use scale_x_log10() with
+    dollar labels from scales::label_dollar().
+  CorrectAnswer: ggplot(gap_2007, aes(gdpPercap, lifeExp)) + geom_point() + scale_x_log10(labels
+    = scales::label_dollar())
+  AnswerTests: all_tests(plot_check(geoms = "point", mappings = c(x = "gdpPercap",
+    y = "lifeExp"), functions = c("scale_x_log10", "label_dollar")), scale_for("x",
+    transform = "log-10"))
+  Hint: Add scale_x_log10(labels = scales::label_dollar()).
+- Class: cmd_question
+  Output: Set y-axis breaks at 40, 60, and 80 with scale_y_continuous().
+  CorrectAnswer: ggplot(gap_2007, aes(gdpPercap, lifeExp)) + geom_point() + scale_y_continuous(breaks
+    = c(40, 60, 80))
+  AnswerTests: all_tests(plot_check(geoms = "point", mappings = c(x = "gdpPercap",
+    y = "lifeExp"), functions = "scale_y_continuous"), scale_for("y"))
+  Hint: Add scale_y_continuous(breaks = c(40, 60, 80)).
+- Class: cmd_question
+  Output: Plot the economics unemployment series and label dates with yearly breaks
+    and abbreviated years using scale_x_date(date_breaks = "2 years", date_labels
+    = "%Y").
+  CorrectAnswer: ggplot(economics, aes(date, unemploy)) + geom_line() + scale_x_date(date_breaks
+    = "2 years", date_labels = "%Y")
+  AnswerTests: all_tests(plot_check(geoms = "line", mappings = c(x = "date", y = "unemploy"),
+    functions = "scale_x_date"), scale_for("x"))
+  Hint: Add scale_x_date(date_breaks = "2 years", date_labels = "%Y").
+- Class: cmd_question
+  Output: Reorder the class axis by descending count using scale_x_discrete(limits
+    = rev(levels(factor(class_counts$class)))).
+  CorrectAnswer: ggplot(class_counts, aes(class, n)) + geom_col() + scale_x_discrete(limits
+    = rev(levels(factor(class_counts$class))))
+  AnswerTests: all_tests(plot_check(geoms = "col", mappings = c(x = "class", y = "n"),
+    functions = "scale_x_discrete"), scale_for("x", discrete = TRUE))
+  Hint: Add scale_x_discrete() with the supplied limits expression.
+- Class: text
+  Output: For real analyses, forcats::fct_reorder() is often clearer than manually
+    supplying limits because the ordering logic stays attached to the data transformation.
+- Class: cmd_question
+  Output: Create a binned x scale for displacement using scale_x_binned(n.breaks =
+    5).
+  CorrectAnswer: ggplot(mpg, aes(displ, hwy)) + geom_point() + scale_x_binned(n.breaks
+    = 5)
+  AnswerTests: all_tests(plot_check(geoms = "point", mappings = c(x = "displ", y =
+    "hwy"), functions = "scale_x_binned"), scale_for("x"))
+  Hint: Add scale_x_binned(n.breaks = 5).
+- Class: cmd_question
+  Output: Label a y axis containing proportions with scales::label_percent(). Use
+    prop_data.
+  CorrectAnswer: ggplot(prop_data, aes(class, proportion)) + geom_col() + scale_y_continuous(labels
+    = scales::label_percent())
+  AnswerTests: all_tests(plot_check(geoms = "col", mappings = c(x = "class", y = "proportion"),
+    functions = c("scale_y_continuous", "label_percent")), scale_for("y"))
+  Hint: Add scale_y_continuous(labels = scales::label_percent()).
+- Class: mult_question
+  Output: What happens when scale limits exclude observations?
+  AnswerChoices: Those observations are removed before later statistical calculations;They
+    remain and are only hidden;Only labels change;The coordinate system becomes polar
+  CorrectAnswer: Those observations are removed before later statistical calculations
+  AnswerTests: value_is("Those observations are removed before later statistical calculations")
+  Hint: Contrast scale limits with coord_cartesian().
+- Class: text
+  Output: Prefer label functions from scales over hand-built character strings. They
+    preserve numeric data while formatting axes and guides consistently.

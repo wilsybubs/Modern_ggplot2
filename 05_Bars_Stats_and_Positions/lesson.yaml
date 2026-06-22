@@ -1,0 +1,65 @@
+- Class: meta
+  Course: Modern ggplot2
+  Lesson: Bars, Statistics, and Positions
+  Author: William Holmes
+  Type: Standard
+  Organization: Independent study
+  Version: 1.0.0
+- Class: text
+  Output: geom_bar() counts rows by default. geom_col() draws values already present
+    in the data. Confusing these two is one of the most common ggplot mistakes.
+- Class: cmd_question
+  Output: Count vehicles by class with geom_bar().
+  CorrectAnswer: ggplot(mpg, aes(class)) + geom_bar()
+  AnswerTests: all_tests(plot_check(geoms = "bar", mappings = c(x = "class")), layer_uses_stat("count"))
+  Hint: Use geom_bar() with class mapped to x.
+- Class: cmd_question
+  Output: Map drv to fill so each class bar is stacked by drive type.
+  CorrectAnswer: ggplot(mpg, aes(class, fill = drv)) + geom_bar()
+  AnswerTests: plot_check(geoms = "bar", mappings = c(x = "class", fill = "drv"))
+  Hint: Add fill = drv inside aes().
+- Class: cmd_question
+  Output: Place drive types side by side with position = "dodge".
+  CorrectAnswer: ggplot(mpg, aes(class, fill = drv)) + geom_bar(position = "dodge")
+  AnswerTests: all_tests(plot_check(geoms = "bar", mappings = c(x = "class", fill
+    = "drv")), expr_uses("geom_bar"))
+  Hint: Set position = "dodge" in geom_bar().
+- Class: cmd_question
+  Output: Compare proportions instead of counts with position = "fill".
+  CorrectAnswer: ggplot(mpg, aes(class, fill = drv)) + geom_bar(position = "fill")
+  AnswerTests: plot_check(geoms = "bar", mappings = c(x = "class", fill = "drv"))
+  Hint: Set position = "fill".
+- Class: text
+  Output: A stat computes variables for a layer. For geom_bar(), stat_count() supplies
+    count and proportion. Modern ggplot2 refers to computed variables with after_stat().
+- Class: cmd_question
+  Output: Create a bar chart whose y aesthetic is the overall proportion after counting.
+    Map y = after_stat(count / sum(count)).
+  CorrectAnswer: ggplot(mpg, aes(class, y = after_stat(count / sum(count)))) + geom_bar()
+  AnswerTests: all_tests(plot_check(geoms = "bar", mappings = c(x = "class"), functions
+    = "after_stat"), expr_uses("after_stat"), expr_avoids("..count.."))
+  Hint: Put y = after_stat(count / sum(count)) inside aes().
+- Class: cmd_question
+  Output: Use class_counts, which already contains class and n, to draw columns with
+    geom_col().
+  CorrectAnswer: ggplot(class_counts, aes(class, n)) + geom_col()
+  AnswerTests: all_tests(plot_check(geoms = "col", mappings = c(x = "class", y = "n"),
+    functions = "geom_col"), layer_uses_stat("identity"))
+  Hint: Use ggplot(class_counts, aes(class, n)) + geom_col().
+- Class: cmd_question
+  Output: Flip that column chart so class labels run vertically and bars run horizontally.
+  CorrectAnswer: ggplot(class_counts, aes(class, n)) + geom_col() + coord_flip()
+  AnswerTests: plot_check(geoms = "col", mappings = c(x = "class", y = "n"), functions
+    = c("geom_col", "coord_flip"), coord = "CoordFlip")
+  Hint: Add coord_flip().
+- Class: mult_question
+  Output: When should you use geom_col() rather than geom_bar()?
+  AnswerChoices: When bar heights are already stored in a variable;Whenever the x
+    variable is discrete;Only with percentages;Only for horizontal bars
+  CorrectAnswer: When bar heights are already stored in a variable
+  AnswerTests: value_is("When bar heights are already stored in a variable")
+  Hint: geom_col() uses identity statistics.
+- Class: text
+  Output: Bar charts encode magnitude by length, so a zero baseline is normally essential.
+    Use stacking for totals, dodging for direct group comparisons, and filling for
+    composition.

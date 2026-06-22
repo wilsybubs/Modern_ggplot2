@@ -1,0 +1,83 @@
+- Class: meta
+  Course: Modern ggplot2
+  Lesson: Labels, Guides, and Annotations
+  Author: William Holmes
+  Type: Standard
+  Organization: Independent study
+  Version: 1.0.0
+- Class: text
+  Output: Titles should state the main message, axis labels should name quantities
+    and units, captions should document sources or notes, and guides should explain
+    non-position aesthetics.
+- Class: cmd_question
+  Output: Create a gap_2007 scatterplot and add the title "Income and life expectancy",
+    subtitle "Countries in 2007", and axis labels "GDP per capita" and "Life expectancy
+    (years)" with labs().
+  CorrectAnswer: ggplot(gap_2007, aes(gdpPercap, lifeExp)) + geom_point() + labs(title
+    = "Income and life expectancy", subtitle = "Countries in 2007", x = "GDP per capita",
+    y = "Life expectancy (years)")
+  AnswerTests: plot_check(geoms = "point", mappings = c(x = "gdpPercap", y = "lifeExp"),
+    functions = "labs", labels = c(title = "Income and life expectancy", subtitle
+    = "Countries in 2007", x = "GDP per capita", y = "Life expectancy (years)"))
+  Hint: Add labs() with the exact requested text.
+- Class: cmd_question
+  Output: Map continent to colour and rename the guide to "World region" with labs(colour
+    = ...).
+  CorrectAnswer: ggplot(gap_2007, aes(gdpPercap, lifeExp, colour = continent)) + geom_point()
+    + labs(colour = "World region")
+  AnswerTests: plot_check(geoms = "point", mappings = c(x = "gdpPercap", y = "lifeExp",
+    colour = "continent"), functions = "labs", labels = c(colour = "World region"))
+  Hint: Add labs(colour = "World region").
+- Class: cmd_question
+  Output: Move the colour guide to the bottom and arrange it in one row using guides(colour
+    = guide_legend(nrow = 1)).
+  CorrectAnswer: ggplot(gap_2007, aes(gdpPercap, lifeExp, colour = continent)) + geom_point()
+    + guides(colour = guide_legend(nrow = 1)) + theme(legend.position = "bottom")
+  AnswerTests: all_tests(plot_check(geoms = "point", mappings = c(x = "gdpPercap",
+    y = "lifeExp", colour = "continent"), functions = c("guides", "guide_legend",
+    "theme")), theme_has("legend.position"))
+  Hint: Add guides(colour = guide_legend(nrow = 1)) and theme(legend.position = "bottom").
+- Class: cmd_question
+  Output: Label countries in label_data with geom_text(), mapping country to label
+    and setting nudge_y = 1.
+  CorrectAnswer: ggplot(label_data, aes(gdpPercap, lifeExp, label = country)) + geom_point()
+    + geom_text(nudge_y = 1)
+  AnswerTests: all_tests(plot_check(geoms = c("point", "text"), mappings = c(x = "gdpPercap",
+    y = "lifeExp", label = "country")), layer_has("text", "nudge_y", 1))
+  Hint: Add geom_text(nudge_y = 1).
+- Class: cmd_question
+  Output: Use ggrepel::geom_text_repel() instead, with max.overlaps = Inf.
+  CorrectAnswer: ggplot(label_data, aes(gdpPercap, lifeExp, label = country)) + geom_point()
+    + ggrepel::geom_text_repel(max.overlaps = Inf)
+  AnswerTests: all_tests(plot_check(geoms = c("point", "textrepel"), mappings = c(x
+    = "gdpPercap", y = "lifeExp", label = "country"), functions = "geom_text_repel"),
+    layer_has("textrepel", "max.overlaps", Inf))
+  Hint: Add ggrepel::geom_text_repel(max.overlaps = Inf).
+- Class: cmd_question
+  Output: Annotate the mpg scatterplot with the text "High efficiency" at x = 2, y
+    = 42.
+  CorrectAnswer: ggplot(mpg, aes(displ, hwy)) + geom_point() + annotate("text", x
+    = 2, y = 42, label = "High efficiency")
+  AnswerTests: plot_check(geoms = c("point", "text"), mappings = c(x = "displ", y
+    = "hwy"), functions = "annotate")
+  Hint: Add annotate("text", x = 2, y = 42, label = "High efficiency").
+- Class: text
+  Output: ggplot2 supports alternative-text labels for downstream accessibility tooling.
+    Good alt text summarizes the chart type, variables, and main pattern rather than
+    listing every mark.
+- Class: cmd_question
+  Output: Add alt text "Scatterplot showing higher GDP per capita associated with
+    longer life expectancy" using labs(alt = ...).
+  CorrectAnswer: ggplot(gap_2007, aes(gdpPercap, lifeExp)) + geom_point() + labs(alt
+    = "Scatterplot showing higher GDP per capita associated with longer life expectancy")
+  AnswerTests: plot_check(geoms = "point", mappings = c(x = "gdpPercap", y = "lifeExp"),
+    functions = "labs", labels = c(alt = "Scatterplot showing higher GDP per capita
+    associated with longer life expectancy"))
+  Hint: Add the requested alt string inside labs().
+- Class: mult_question
+  Output: Which annotation strategy is best for a few important observations?
+  AnswerChoices: Direct labels placed near the observations;A large legend with every
+    row;Unexplained colour;Removing all context
+  CorrectAnswer: Direct labels placed near the observations
+  AnswerTests: value_is("Direct labels placed near the observations")
+  Hint: Direct labels reduce lookup effort.

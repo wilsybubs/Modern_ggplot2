@@ -1,0 +1,82 @@
+- Class: meta
+  Course: Modern ggplot2
+  Lesson: Debugging and Capstone
+  Author: William Holmes
+  Type: Standard
+  Organization: Independent study
+  Version: 1.0.0
+- Class: text
+  Output: This final lesson combines diagnosis with a scripted capstone. Most ggplot
+    problems come from misplaced aesthetics, missing grouping, unsuitable data shape,
+    scale/coordinate confusion, or adding components in the wrong place.
+- Class: mult_question
+  Output: A legend appears for a single constant colour. What is the most likely cause?
+  AnswerChoices: The colour was placed inside aes();The colour name is invalid;The
+    plot has too many rows;A theme was added
+  CorrectAnswer: The colour was placed inside aes()
+  AnswerTests: value_is("The colour was placed inside aes()")
+  Hint: Mappings create scales and guides.
+- Class: mult_question
+  Output: A line plot zigzags between countries. What should you check first?
+  AnswerChoices: The group mapping and row ordering;The plot title;The background
+    colour;The export dpi
+  CorrectAnswer: The group mapping and row ordering
+  AnswerTests: value_is("The group mapping and row ordering")
+  Hint: Lines connect observations within groups and in an order.
+- Class: mult_question
+  Output: A smoother changes after you set x limits. How can you zoom without changing
+    its fit?
+  AnswerChoices: Use coord_cartesian(xlim = ...);Increase point size;Use theme_void();Convert
+    x to character
+  CorrectAnswer: Use coord_cartesian(xlim = ...)
+  AnswerTests: value_is("Use coord_cartesian(xlim = ...)")
+  Hint: Coordinate zooming retains data used by the stat.
+- Class: cmd_question
+  Output: 'Repair this intended scatterplot by putting the mapping inside aes(): ggplot(mpg,
+    displ, hwy) + geom_point().'
+  CorrectAnswer: ggplot(mpg, aes(displ, hwy)) + geom_point()
+  AnswerTests: plot_check(geoms = "point", mappings = c(x = "displ", y = "hwy"), functions
+    = c("ggplot", "aes", "geom_point"))
+  Hint: ggplot() takes data and an aes() mapping.
+- Class: cmd_question
+  Output: Create a correctly grouped line plot for gap_selected with country mapped
+    to colour.
+  CorrectAnswer: ggplot(gap_selected, aes(year, lifeExp, colour = country)) + geom_line()
+  AnswerTests: plot_check(geoms = "line", mappings = c(x = "year", y = "lifeExp",
+    colour = "country"))
+  Hint: Map colour = country, which also supplies grouping.
+- Class: text
+  Output: The capstone asks you to complete an R script. It uses 2007 Gapminder data
+    and must create an object named final_plot. The script contains TODO markers and
+    a checklist.
+- Class: script
+  Output: Open capstone.R and complete it. Your final_plot must show GDP per capita
+    against life expectancy; map continent to colour and population to size; include
+    points and a linear smoother; use a log10 x scale; facet by continent; add the
+    requested labels; and apply a minimal theme with the legend at the bottom. Save
+    the script when finished.
+  Script: capstone.R
+  AnswerTests: capstone_complete()
+  Hint: Compare your script with the checklist. The required title is "Life expectancy
+    and income in 2007" and the axis labels are "GDP per capita" and "Life expectancy".
+- Class: cmd_question
+  Output: Print final_plot to review your completed visualization.
+  CorrectAnswer: final_plot
+  AnswerTests: all_tests(expr_any("final_plot"), object_plot_check("final_plot", geoms
+    = c("point", "smooth"), mappings = c(x = "gdpPercap", y = "lifeExp", colour =
+    "continent"), facet = "FacetWrap", min_layers = 2))
+  Hint: Enter final_plot.
+- Class: mult_question
+  Output: Which final review question is most important?
+  AnswerChoices: Does every visual choice help the intended reader answer the analytical
+    question?;Did I use the maximum number of geoms?;Is every default replaced?;Can
+    I remove all labels?
+  CorrectAnswer: Does every visual choice help the intended reader answer the analytical
+    question?
+  AnswerTests: value_is("Does every visual choice help the intended reader answer
+    the analytical question?")
+  Hint: Visualization quality is judged by communication, not decoration.
+- Class: text
+  Output: You have completed the Modern ggplot2 course. You can now build layered
+    plots, choose geoms, control grouping and facets, work with scales and coordinates,
+    label and theme responsibly, export reproducibly, and diagnose common failures.

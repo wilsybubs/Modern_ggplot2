@@ -1,0 +1,74 @@
+- Class: meta
+  Course: Modern ggplot2
+  Lesson: Scatterplots and Smoothers
+  Author: William Holmes
+  Type: Standard
+  Organization: Independent study
+  Version: 1.0.0
+- Class: text
+  Output: Scatterplots reveal relationships between two numeric variables. Their main
+    practical problems are overplotting, hidden groups, and trend lines that imply
+    more certainty than the data support.
+- Class: cmd_question
+  Output: 'Plot displ against hwy with small, semi-transparent points: size 1.5 and
+    alpha 0.35.'
+  CorrectAnswer: ggplot(mpg, aes(displ, hwy)) + geom_point(size = 1.5, alpha = 0.35)
+  AnswerTests: all_tests(plot_check(geoms = "point", mappings = c(x = "displ", y =
+    "hwy")), layer_has("point", "size", 1.5), layer_has("point", "alpha", 0.35))
+  Hint: Set size and alpha inside geom_point().
+- Class: cmd_question
+  Output: Use geom_jitter() with width 0.08 and height 0 to separate overlapping observations
+    without moving their y values.
+  CorrectAnswer: ggplot(mpg, aes(displ, hwy)) + geom_jitter(width = 0.08, height =
+    0)
+  AnswerTests: all_tests(plot_check(geoms = "point", mappings = c(x = "displ", y =
+    "hwy"), functions = "geom_jitter"), expr_uses("geom_jitter"))
+  Hint: Use geom_jitter(width = 0.08, height = 0).
+- Class: text
+  Output: geom_jitter() is a point layer with a jitter position adjustment. Jitter
+    is appropriate for revealing overlap, but its displacement must remain small enough
+    not to distort interpretation.
+- Class: cmd_question
+  Output: Add the default smoother to a scatterplot of displ and hwy.
+  CorrectAnswer: ggplot(mpg, aes(displ, hwy)) + geom_point(alpha = 0.4) + geom_smooth()
+  AnswerTests: plot_check(geoms = c("point", "smooth"), mappings = c(x = "displ",
+    y = "hwy"), min_layers = 2)
+  Hint: Add geom_smooth() after geom_point().
+- Class: cmd_question
+  Output: Fit a straight line with method = "lm" and remove its confidence band with
+    se = FALSE.
+  CorrectAnswer: ggplot(mpg, aes(displ, hwy)) + geom_point(alpha = 0.4) + geom_smooth(method
+    = "lm", se = FALSE)
+  AnswerTests: all_tests(plot_check(geoms = c("point", "smooth"), mappings = c(x =
+    "displ", y = "hwy")), layer_has("smooth", "method", "lm"), layer_has("smooth",
+    "se", FALSE))
+  Hint: Use geom_smooth(method = "lm", se = FALSE).
+- Class: cmd_question
+  Output: Map drv to colour globally so ggplot2 fits a separate smoother for each
+    drive type.
+  CorrectAnswer: ggplot(mpg, aes(displ, hwy, colour = drv)) + geom_point(alpha = 0.5)
+    + geom_smooth(se = FALSE)
+  AnswerTests: all_tests(plot_check(geoms = c("point", "smooth"), mappings = c(x =
+    "displ", y = "hwy", colour = "drv")), layer_has("smooth", "se", FALSE))
+  Hint: Put colour = drv in the global aes().
+- Class: text
+  Output: A mapped discrete aesthetic usually defines groups automatically. If no
+    visible group aesthetic is wanted, group can be mapped explicitly.
+- Class: cmd_question
+  Output: Draw separate lines for each country in gap_selected. Map year to x, lifeExp
+    to y, and country to group.
+  CorrectAnswer: ggplot(gap_selected, aes(year, lifeExp, group = country)) + geom_line(alpha
+    = 0.7)
+  AnswerTests: all_tests(plot_check(geoms = "line", mappings = c(x = "year", y = "lifeExp",
+    group = "country")), layer_has("line", "alpha", 0.7))
+  Hint: Use aes(year, lifeExp, group = country) and geom_line().
+- Class: mult_question
+  Output: What does the shaded ribbon around a default geom_smooth() usually represent?
+  AnswerChoices: An uncertainty interval around the fitted trend;The full range of
+    y;A second dataset;Missing observations
+  CorrectAnswer: An uncertainty interval around the fitted trend
+  AnswerTests: value_is("An uncertainty interval around the fitted trend")
+  Hint: The ribbon is tied to uncertainty in the smoother.
+- Class: text
+  Output: Choose smoothers deliberately, disclose their method, and remember that
+    a smooth trend is descriptive rather than causal.

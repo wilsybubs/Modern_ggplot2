@@ -1,0 +1,73 @@
+- Class: meta
+  Course: Modern ggplot2
+  Lesson: Lines, Areas, and Reference Marks
+  Author: William Holmes
+  Type: Standard
+  Organization: Independent study
+  Version: 1.0.0
+- Class: text
+  Output: Line geoms connect observations. geom_line() orders by x within each group;
+    geom_path() follows row order. Always ensure that grouping and ordering match
+    the meaning of the data.
+- Class: cmd_question
+  Output: 'Plot the unemployment series in economics: date on x and unemploy on y.'
+  CorrectAnswer: ggplot(economics, aes(date, unemploy)) + geom_line()
+  AnswerTests: plot_check(geoms = "line", mappings = c(x = "date", y = "unemploy"))
+  Hint: Use geom_line().
+- Class: cmd_question
+  Output: Draw life expectancy over time for the countries in gap_selected. Map country
+    to colour.
+  CorrectAnswer: ggplot(gap_selected, aes(year, lifeExp, colour = country)) + geom_line(linewidth
+    = 0.8)
+  AnswerTests: all_tests(plot_check(geoms = "line", mappings = c(x = "year", y = "lifeExp",
+    colour = "country")), layer_has("line", "linewidth", 0.8))
+  Hint: Map colour = country and set linewidth = 0.8.
+- Class: cmd_question
+  Output: Use geom_step() for the same selected-country data.
+  CorrectAnswer: ggplot(gap_selected, aes(year, lifeExp, colour = country)) + geom_step()
+  AnswerTests: plot_check(geoms = "step", mappings = c(x = "year", y = "lifeExp",
+    colour = "country"), functions = "geom_step")
+  Hint: Replace geom_line() with geom_step().
+- Class: cmd_question
+  Output: Create an area chart of the economics unemployment series.
+  CorrectAnswer: ggplot(economics, aes(date, unemploy)) + geom_area(fill = "steelblue",
+    alpha = 0.6)
+  AnswerTests: all_tests(plot_check(geoms = "area", mappings = c(x = "date", y = "unemploy")),
+    layer_has("area", "fill", "steelblue"), layer_has("area", "alpha", 0.6))
+  Hint: Use geom_area(fill = "steelblue", alpha = 0.6).
+- Class: text
+  Output: Areas and ribbons imply an interval or accumulated magnitude. A ribbon maps
+    ymin and ymax and is useful for uncertainty bands.
+- Class: cmd_question
+  Output: Using band_data, draw a ribbon from lower to upper over year, then add the
+    estimate as a line.
+  CorrectAnswer: ggplot(band_data, aes(year, estimate)) + geom_ribbon(aes(ymin = lower,
+    ymax = upper), fill = "skyblue", alpha = 0.4) + geom_line(linewidth = 0.8)
+  AnswerTests: all_tests(plot_check(geoms = c("ribbon", "line"), mappings = c(x =
+    "year", y = "estimate", ymin = "lower", ymax = "upper"), min_layers = 2), layer_has("ribbon",
+    "alpha", 0.4))
+  Hint: Add geom_ribbon(aes(ymin = lower, ymax = upper), ...) before geom_line().
+- Class: cmd_question
+  Output: Add a horizontal reference line at y = 7 to a scatterplot of displ and hwy.
+    Make it red and dashed.
+  CorrectAnswer: ggplot(mpg, aes(displ, hwy)) + geom_point() + geom_hline(yintercept
+    = 7, colour = "red", linetype = "dashed")
+  AnswerTests: all_tests(plot_check(geoms = c("point", "hline"), mappings = c(x =
+    "displ", y = "hwy")), layer_has("hline", "yintercept", 7), layer_has("hline",
+    "colour", "red"), layer_has("hline", "linetype", "dashed"))
+  Hint: Use geom_hline(yintercept = 7, colour = "red", linetype = "dashed").
+- Class: cmd_question
+  Output: Draw a segment on a blank plot from (1, 1) to (4, 3), with an arrow at the
+    end.
+  CorrectAnswer: ggplot() + geom_segment(aes(x = 1, y = 1, xend = 4, yend = 3), arrow
+    = arrow())
+  AnswerTests: plot_check(geoms = "segment", mappings = c(x = "1", y = "1", xend =
+    "4", yend = "3"), functions = c("geom_segment", "arrow"))
+  Hint: Use geom_segment(aes(x = 1, y = 1, xend = 4, yend = 3), arrow = arrow()).
+- Class: mult_question
+  Output: What is the key difference between geom_line() and geom_path()?
+  AnswerChoices: geom_line() orders by x; geom_path() follows row order;geom_path()
+    cannot group data;geom_line() cannot use colour;geom_path() always draws arrows
+  CorrectAnswer: geom_line() orders by x; geom_path() follows row order
+  AnswerTests: value_is("geom_line() orders by x; geom_path() follows row order")
+  Hint: Think about the order in which points are connected.

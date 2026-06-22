@@ -1,0 +1,75 @@
+- Class: meta
+  Course: Modern ggplot2
+  Lesson: Themes and Branding
+  Author: William Holmes
+  Type: Standard
+  Organization: Independent study
+  Version: 1.0.0
+- Class: text
+  Output: 'Themes control non-data ink: backgrounds, grid lines, text, margins, strips,
+    and legend placement. They should support interpretation rather than compete with
+    the data.'
+- Class: cmd_question
+  Output: Apply theme_minimal() to the mpg scatterplot.
+  CorrectAnswer: ggplot(mpg, aes(displ, hwy)) + geom_point() + theme_minimal()
+  AnswerTests: plot_check(geoms = "point", mappings = c(x = "displ", y = "hwy"), functions
+    = "theme_minimal")
+  Hint: Add theme_minimal().
+- Class: cmd_question
+  Output: Rotate x-axis text 45 degrees and right-align it using theme(axis.text.x
+    = element_text(angle = 45, hjust = 1)).
+  CorrectAnswer: ggplot(class_counts, aes(class, n)) + geom_col() + theme(axis.text.x
+    = element_text(angle = 45, hjust = 1))
+  AnswerTests: all_tests(plot_check(geoms = "col", mappings = c(x = "class", y = "n"),
+    functions = c("theme", "element_text")), theme_has("axis.text.x", "angle", 45),
+    theme_has("axis.text.x", "hjust", 1))
+  Hint: Add theme(axis.text.x = element_text(angle = 45, hjust = 1)).
+- Class: cmd_question
+  Output: Remove minor grid lines with theme(panel.grid.minor = element_blank()).
+  CorrectAnswer: ggplot(mpg, aes(displ, hwy)) + geom_point() + theme_minimal() + theme(panel.grid.minor
+    = element_blank())
+  AnswerTests: all_tests(plot_check(geoms = "point", mappings = c(x = "displ", y =
+    "hwy"), functions = c("theme_minimal", "theme", "element_blank")), theme_has("panel.grid.minor"))
+  Hint: Add theme(panel.grid.minor = element_blank()).
+- Class: cmd_question
+  Output: Make the plot title bold and size 16.
+  CorrectAnswer: ggplot(mpg, aes(displ, hwy)) + geom_point() + labs(title = "Engine
+    size and efficiency") + theme(plot.title = element_text(face = "bold", size =
+    16))
+  AnswerTests: all_tests(plot_check(geoms = "point", mappings = c(x = "displ", y =
+    "hwy"), labels = c(title = "Engine size and efficiency")), theme_has("plot.title",
+    "face", "bold"), theme_has("plot.title", "size", 16))
+  Hint: Use theme(plot.title = element_text(face = "bold", size = 16)).
+- Class: text
+  Output: Complete themes such as theme_minimal(), theme_light(), and theme_void()
+    establish a coherent baseline. Add a small theme() call afterward for plot-specific
+    adjustments.
+- Class: cmd_question
+  Output: Apply the prepared theme_course object to the gap_2007 scatterplot.
+  CorrectAnswer: ggplot(gap_2007, aes(gdpPercap, lifeExp, colour = continent)) + geom_point()
+    + theme_course
+  AnswerTests: all_tests(plot_check(geoms = "point", mappings = c(x = "gdpPercap",
+    y = "lifeExp", colour = "continent")), expr_uses("theme_course"))
+  Hint: Add + theme_course.
+- Class: text
+  Output: ggplot2 4.x complete themes accept ink, paper, and accent arguments. These
+    role-based defaults can coordinate foreground, background, and emphasis colours.
+- Class: cmd_question
+  Output: Use theme_minimal(ink = "#172A3A", paper = "#FAFAF7", accent = "#E76F51")
+    on a boxplot.
+  CorrectAnswer: ggplot(mpg, aes(class, hwy)) + geom_boxplot() + theme_minimal(ink
+    = "#172A3A", paper = "#FAFAF7", accent = "#E76F51")
+  AnswerTests: plot_check(geoms = "boxplot", mappings = c(x = "class", y = "hwy"),
+    functions = "theme_minimal")
+  Hint: Pass ink, paper, and accent to theme_minimal().
+- Class: mult_question
+  Output: What should a project-level theme function primarily provide?
+  AnswerChoices: Consistent defaults that remain easy to override;Hard-coded data
+    mappings;A replacement for data cleaning;A different coordinate system for every
+    plot
+  CorrectAnswer: Consistent defaults that remain easy to override
+  AnswerTests: value_is("Consistent defaults that remain easy to override")
+  Hint: Themes establish reusable non-data styling.
+- Class: text
+  Output: 'Branding is strongest when restrained: consistent typography, a small accessible
+    palette, aligned titles, sensible spacing, and source notes.'

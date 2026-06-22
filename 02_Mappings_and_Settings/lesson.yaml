@@ -1,0 +1,78 @@
+- Class: meta
+  Course: Modern ggplot2
+  Lesson: Mappings and Fixed Settings
+  Author: William Holmes
+  Type: Standard
+  Organization: Independent study
+  Version: 1.0.0
+- Class: text
+  Output: Inside aes(), a variable is mapped to an aesthetic and ggplot2 creates a
+    scale and usually a legend. Outside aes(), a constant visual setting is applied
+    directly.
+- Class: cmd_question
+  Output: Map vehicle class to colour in a scatterplot of displ and hwy.
+  CorrectAnswer: ggplot(mpg, aes(displ, hwy, colour = class)) + geom_point()
+  AnswerTests: plot_check(geoms = "point", mappings = c(x = "displ", y = "hwy", colour
+    = "class"), functions = c("ggplot", "aes", "geom_point"))
+  Hint: Put colour = class inside aes().
+- Class: cmd_question
+  Output: Now make every point steelblue. Keep x and y mapped, but set colour outside
+    aes().
+  CorrectAnswer: ggplot(mpg, aes(displ, hwy)) + geom_point(colour = "steelblue")
+  AnswerTests: all_tests(plot_check(geoms = "point", mappings = c(x = "displ", y =
+    "hwy")), layer_has("point", "colour", "steelblue"))
+  Hint: Use geom_point(colour = "steelblue").
+- Class: mult_question
+  Output: Why does aes(colour = "steelblue") usually create a legend?
+  AnswerChoices: It maps a one-level value through a colour scale;It requests a named
+    R colour;All colours create legends;It changes the theme
+  CorrectAnswer: It maps a one-level value through a colour scale
+  AnswerTests: value_is("It maps a one-level value through a colour scale")
+  Hint: Anything inside aes() is treated as mapped data.
+- Class: cmd_question
+  Output: Map class to shape and drv to colour in the same scatterplot.
+  CorrectAnswer: ggplot(mpg, aes(displ, hwy, shape = class, colour = drv)) + geom_point()
+  AnswerTests: plot_check(geoms = "point", mappings = c(x = "displ", y = "hwy", shape
+    = "class", colour = "drv"))
+  Hint: Add shape = class and colour = drv inside aes().
+- Class: cmd_question
+  Output: Map cyl to point size. This is technically possible, although later we will
+    discuss when size is perceptually appropriate.
+  CorrectAnswer: ggplot(mpg, aes(displ, hwy, size = cyl)) + geom_point(alpha = 0.6)
+  AnswerTests: all_tests(plot_check(geoms = "point", mappings = c(x = "displ", y =
+    "hwy", size = "cyl")), layer_has("point", "alpha", 0.6))
+  Hint: Map size = cyl inside aes() and set alpha = 0.6 in geom_point().
+- Class: text
+  Output: Mappings can be declared globally in ggplot() and inherited by every layer,
+    or locally inside an individual geom. Local mappings are useful when layers use
+    different variables.
+- Class: cmd_question
+  Output: Create two point layers. Put only x and y globally; map class to colour
+    in the second layer. Save the plot as p_local.
+  CorrectAnswer: p_local <- ggplot(mpg, aes(displ, hwy)) + geom_point(colour = "grey75")
+    + geom_point(aes(colour = class), alpha = 0.7)
+  AnswerTests: all_tests(plot_check(geoms = "point", mappings = c(x = "displ", y =
+    "hwy", colour = "class"), min_layers = 2), layer_has("point", "colour", "grey75",
+    layer = 1), layer_has("point", "alpha", 0.7, layer = 2))
+  Hint: Use a grey geom_point() first, then another geom_point(aes(colour = class),
+    alpha = 0.7).
+- Class: cmd_question
+  Output: Use shape 21, set the border colour to white, and map class to fill. Shape
+    21 supports separate border and interior colours.
+  CorrectAnswer: ggplot(mpg, aes(displ, hwy, fill = class)) + geom_point(shape = 21,
+    colour = "white", size = 3)
+  AnswerTests: all_tests(plot_check(geoms = "point", mappings = c(x = "displ", y =
+    "hwy", fill = "class")), layer_has("point", "shape", 21), layer_has("point", "colour",
+    "white"), layer_has("point", "size", 3))
+  Hint: Map fill = class, then set shape = 21, colour = "white", and size = 3.
+- Class: mult_question
+  Output: Which aesthetic is generally best for showing an ordered numeric magnitude
+    with points?
+  AnswerChoices: Position;Shape;A decorative background;Random jitter alone
+  CorrectAnswer: Position
+  AnswerTests: value_is("Position")
+  Hint: Position along a common scale is usually decoded most accurately.
+- Class: text
+  Output: Use position first for precise comparisons. Colour and shape are valuable
+    for grouping; size represents magnitude but is less precise. Redundant encodings
+    can improve accessibility when used carefully.

@@ -1,0 +1,67 @@
+- Class: meta
+  Course: Modern ggplot2
+  Lesson: Coordinates and Transformations
+  Author: William Holmes
+  Type: Standard
+  Organization: Independent study
+  Version: 1.0.0
+- Class: text
+  Output: Scales translate data values into aesthetic values. Coordinates determine
+    how those aesthetics are drawn. This distinction matters especially for transformations
+    and zooming.
+- Class: cmd_question
+  Output: Zoom the mpg scatterplot to displacement values from 2 to 5 using coord_cartesian(xlim
+    = c(2, 5)).
+  CorrectAnswer: ggplot(mpg, aes(displ, hwy)) + geom_point() + coord_cartesian(xlim
+    = c(2, 5))
+  AnswerTests: plot_check(geoms = "point", mappings = c(x = "displ", y = "hwy"), functions
+    = "coord_cartesian", coord = "CoordCartesian")
+  Hint: Add coord_cartesian(xlim = c(2, 5)).
+- Class: text
+  Output: coord_cartesian() zooms after statistical calculations and keeps out-of-view
+    data. Scale limits remove observations before later computations, which can change
+    summaries and smoothers.
+- Class: cmd_question
+  Output: Create a scatterplot of gap_2007 with a logarithmic x scale using scale_x_log10().
+  CorrectAnswer: ggplot(gap_2007, aes(gdpPercap, lifeExp)) + geom_point() + scale_x_log10()
+  AnswerTests: all_tests(plot_check(geoms = "point", mappings = c(x = "gdpPercap",
+    y = "lifeExp"), functions = "scale_x_log10"), scale_for("x", transform = "log-10"))
+  Hint: Add scale_x_log10().
+- Class: cmd_question
+  Output: Give the same gap_2007 plot a fixed aspect ratio of 1 with coord_fixed(ratio
+    = 1).
+  CorrectAnswer: ggplot(gap_2007, aes(gdpPercap, lifeExp)) + geom_point() + coord_fixed(ratio
+    = 1)
+  AnswerTests: all_tests(plot_check(geoms = "point", mappings = c(x = "gdpPercap",
+    y = "lifeExp"), functions = "coord_fixed", coord = "CoordCartesian"), coord_ratio_is(1))
+  Hint: Add coord_fixed(ratio = 1).
+- Class: cmd_question
+  Output: Turn a class count bar chart into a polar chart with coord_polar().
+  CorrectAnswer: ggplot(mpg, aes(class)) + geom_bar() + coord_polar()
+  AnswerTests: plot_check(geoms = "bar", mappings = c(x = "class"), functions = "coord_polar",
+    coord = "CoordPolar")
+  Hint: Add coord_polar().
+- Class: mult_question
+  Output: Why should polar charts be used sparingly?
+  AnswerChoices: Angles and areas are harder to compare accurately than aligned lengths;They
+    cannot use discrete data;They always remove observations;They disable themes
+  CorrectAnswer: Angles and areas are harder to compare accurately than aligned lengths
+  AnswerTests: value_is("Angles and areas are harder to compare accurately than aligned
+    lengths")
+  Hint: Consider perceptual accuracy.
+- Class: cmd_question
+  Output: Reverse the y direction of the mpg scatterplot with scale_y_reverse().
+  CorrectAnswer: ggplot(mpg, aes(displ, hwy)) + geom_point() + scale_y_reverse()
+  AnswerTests: all_tests(plot_check(geoms = "point", mappings = c(x = "displ", y =
+    "hwy"), functions = "scale_y_reverse"), scale_for("y", transform = "reverse"))
+  Hint: Add scale_y_reverse().
+- Class: mult_question
+  Output: Which method is safest when you only want to zoom without changing a smoother?
+  AnswerChoices: coord_cartesian();Scale limits;Filtering the data;Replacing the geom
+  CorrectAnswer: coord_cartesian()
+  AnswerTests: value_is("coord_cartesian()")
+  Hint: Zooming in the coordinate system keeps the original data.
+- Class: text
+  Output: Transform axes when the transformed scale supports interpretation, and label
+    it clearly. A log scale is especially useful for multiplicative quantities spanning
+    orders of magnitude.

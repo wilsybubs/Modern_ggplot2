@@ -1,0 +1,73 @@
+- Class: meta
+  Course: Modern ggplot2
+  Lesson: Exporting and Combining Plots
+  Author: William Holmes
+  Type: Standard
+  Organization: Independent study
+  Version: 1.0.0
+- Class: text
+  Output: A plot is not finished until it works at its final physical size. Export
+    width, height, resolution, and file format should be chosen for the destination
+    rather than left accidental.
+- Class: cmd_question
+  Output: 'Create export_plot: a labelled, minimal scatterplot of gap_2007 with continent
+    mapped to colour and a log10 x scale.'
+  CorrectAnswer: export_plot <- ggplot(gap_2007, aes(gdpPercap, lifeExp, colour =
+    continent)) + geom_point() + scale_x_log10() + labs(title = "Income and life expectancy",
+    x = "GDP per capita", y = "Life expectancy") + theme_minimal()
+  AnswerTests: all_tests(plot_check(geoms = "point", mappings = c(x = "gdpPercap",
+    y = "lifeExp", colour = "continent"), labels = c(title = "Income and life expectancy",
+    x = "GDP per capita", y = "Life expectancy")), scale_for("x", transform = "log-10"),
+    object_exists("export_plot", "ggplot"))
+  Hint: Build the plot and assign it to export_plot.
+- Class: cmd_question
+  Output: Save export_plot to plot_output_path with width 7, height 5, units "in",
+    and dpi 150.
+  CorrectAnswer: ggsave(plot_output_path, plot = export_plot, width = 7, height =
+    5, units = "in", dpi = 150)
+  AnswerTests: all_tests(expr_uses("ggsave"), file_created("plot_output_path"))
+  Hint: Use ggsave(plot_output_path, plot = export_plot, width = 7, height = 5, units
+    = "in", dpi = 150).
+- Class: mult_question
+  Output: Which export format is usually best for scalable line art and text when
+    the destination accepts it?
+  AnswerChoices: PDF or SVG;Low-resolution JPEG;A screenshot;Clipboard text
+  CorrectAnswer: PDF or SVG
+  AnswerTests: value_is("PDF or SVG")
+  Hint: Vector formats scale without raster pixelation.
+- Class: text
+  Output: patchwork combines complete ggplot objects with layout operators. The vertical
+    bar places plots side by side; the slash stacks them.
+- Class: cmd_question
+  Output: Combine p_left and p_right side by side using the patchwork | operator.
+  CorrectAnswer: p_left | p_right
+  AnswerTests: all_tests(value_inherits("patchwork"), expr_uses("p_left", "p_right"))
+  Hint: Enter p_left | p_right.
+- Class: cmd_question
+  Output: Stack p_left above p_right using the / operator.
+  CorrectAnswer: p_left / p_right
+  AnswerTests: all_tests(value_inherits("patchwork"), expr_uses("p_left", "p_right"))
+  Hint: Enter p_left / p_right.
+- Class: cmd_question
+  Output: Create combined_plot by placing p_left and p_right side by side, then add
+    plot_layout(guides = "collect").
+  CorrectAnswer: combined_plot <- (p_left | p_right) + plot_layout(guides = "collect")
+  AnswerTests: all_tests(value_inherits("patchwork"), expr_uses("plot_layout"), object_exists("combined_plot"))
+  Hint: Use combined_plot <- (p_left | p_right) + plot_layout(guides = "collect").
+- Class: cmd_question
+  Output: Add a shared title with plot_annotation(title = "Two views of fuel economy").
+  CorrectAnswer: combined_plot + plot_annotation(title = "Two views of fuel economy")
+  AnswerTests: all_tests(value_inherits("patchwork"), expr_uses("plot_annotation"))
+  Hint: Add plot_annotation(title = "Two views of fuel economy").
+- Class: mult_question
+  Output: Why should you inspect an exported plot rather than only the RStudio plot
+    pane?
+  AnswerChoices: Text, line weights, and spacing depend on final dimensions;ggsave
+    changes the underlying data;The plot pane cannot show colour;Exported files never
+    include legends
+  CorrectAnswer: Text, line weights, and spacing depend on final dimensions
+  AnswerTests: value_is("Text, line weights, and spacing depend on final dimensions")
+  Hint: Physical output size affects readability.
+- Class: text
+  Output: Use explicit dimensions, keep source plots as objects, and regenerate outputs
+    from code. This makes visualization work reproducible.

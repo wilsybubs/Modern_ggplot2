@@ -1,0 +1,68 @@
+- Class: meta
+  Course: Modern ggplot2
+  Lesson: Grouping and Facets
+  Author: William Holmes
+  Type: Standard
+  Organization: Independent study
+  Version: 1.0.0
+- Class: text
+  Output: Grouping determines which observations belong together within a layer. Faceting
+    splits data into aligned panels that share a common graphical design.
+- Class: cmd_question
+  Output: Draw one life-expectancy line per country in gap_selected without mapping
+    colour. Map group = country explicitly.
+  CorrectAnswer: ggplot(gap_selected, aes(year, lifeExp, group = country)) + geom_line()
+  AnswerTests: plot_check(geoms = "line", mappings = c(x = "year", y = "lifeExp",
+    group = "country"))
+  Hint: Map group = country.
+- Class: cmd_question
+  Output: Facet the mpg scatterplot into one panel per drive type using facet_wrap().
+  CorrectAnswer: ggplot(mpg, aes(displ, hwy)) + geom_point() + facet_wrap(~drv)
+  AnswerTests: plot_check(geoms = "point", mappings = c(x = "displ", y = "hwy"), functions
+    = "facet_wrap", facet = "FacetWrap")
+  Hint: Add facet_wrap(~drv).
+- Class: cmd_question
+  Output: Use facet_grid() to create rows by drv and columns by year.
+  CorrectAnswer: ggplot(mpg, aes(displ, hwy)) + geom_point() + facet_grid(drv ~ year)
+  AnswerTests: plot_check(geoms = "point", mappings = c(x = "displ", y = "hwy"), functions
+    = "facet_grid", facet = "FacetGrid")
+  Hint: Add facet_grid(drv ~ year).
+- Class: text
+  Output: Fixed scales make panels directly comparable. Free scales can reveal within-panel
+    patterns but make cross-panel magnitude comparisons harder.
+- Class: cmd_question
+  Output: Facet hwy histograms by class with facet_wrap() and allow the y scale to
+    vary using scales = "free_y".
+  CorrectAnswer: ggplot(mpg, aes(hwy)) + geom_histogram(binwidth = 2) + facet_wrap(~class,
+    scales = "free_y")
+  AnswerTests: all_tests(plot_check(geoms = "bar", mappings = c(x = "hwy"), functions
+    = c("geom_histogram", "facet_wrap"), facet = "FacetWrap"), layer_has("bar", "binwidth",
+    2))
+  Hint: Use facet_wrap(~class, scales = "free_y").
+- Class: cmd_question
+  Output: Create one panel per continent for gap_2007, plotting gdpPercap against
+    lifeExp.
+  CorrectAnswer: ggplot(gap_2007, aes(gdpPercap, lifeExp)) + geom_point() + facet_wrap(~continent)
+  AnswerTests: plot_check(geoms = "point", mappings = c(x = "gdpPercap", y = "lifeExp"),
+    facet = "FacetWrap")
+  Hint: Add facet_wrap(~continent).
+- Class: cmd_question
+  Output: Add a separate linear smoother to every continent panel without a confidence
+    band.
+  CorrectAnswer: ggplot(gap_2007, aes(gdpPercap, lifeExp)) + geom_point() + geom_smooth(method
+    = "lm", se = FALSE) + facet_wrap(~continent)
+  AnswerTests: all_tests(plot_check(geoms = c("point", "smooth"), mappings = c(x =
+    "gdpPercap", y = "lifeExp"), facet = "FacetWrap"), layer_has("smooth", "method",
+    "lm"), layer_has("smooth", "se", FALSE))
+  Hint: Add geom_smooth(method = "lm", se = FALSE) before facet_wrap().
+- Class: mult_question
+  Output: What is the main benefit of fixed facet scales?
+  AnswerChoices: Values remain directly comparable across panels;Every panel fills
+    all available space;Legends are never needed;Missing values are imputed
+  CorrectAnswer: Values remain directly comparable across panels
+  AnswerTests: value_is("Values remain directly comparable across panels")
+  Hint: A common scale supports between-panel comparison.
+- Class: text
+  Output: Use facets for small multiples and groups for connected or separately transformed
+    observations within a panel. Avoid panels so numerous that labels and patterns
+    become unreadable.

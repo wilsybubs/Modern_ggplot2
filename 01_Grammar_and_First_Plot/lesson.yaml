@@ -1,0 +1,72 @@
+- Class: meta
+  Course: Modern ggplot2
+  Lesson: Grammar and Your First Plot
+  Author: William Holmes
+  Type: Standard
+  Organization: Independent study
+  Version: 1.0.0
+- Class: text
+  Output: Welcome to Modern ggplot2. This course teaches the layered grammar of graphics
+    used by ggplot2 4.x. You will construct plots at the console, inspect what each
+    layer contributes, and finish with a publication-ready visualization.
+- Class: text
+  Output: 'A statistical graphic can be described with components: data, aesthetic
+    mappings, geometric objects, statistical transformations, scales, a coordinate
+    system, facets, and non-data styling. ggplot2 lets you combine these components
+    explicitly.'
+- Class: mult_question
+  Output: Which component connects a variable such as highway fuel economy to a visual
+    property such as vertical position?
+  AnswerChoices: An aesthetic mapping;A theme;A coordinate system;A caption
+  CorrectAnswer: An aesthetic mapping
+  AnswerTests: value_is("An aesthetic mapping")
+  Hint: Mappings connect variables in the data to visual properties.
+- Class: cmd_question
+  Output: Load ggplot2 explicitly. The lesson has already loaded it, but this is the
+    normal first step in a fresh session.
+  CorrectAnswer: library(ggplot2)
+  AnswerTests: expr_uses("library", "ggplot2")
+  Hint: Type library(ggplot2).
+- Class: cmd_question
+  Output: Inspect the first six rows of mpg with head().
+  CorrectAnswer: head(mpg)
+  AnswerTests: expr_any("head(mpg)")
+  Hint: Use head(mpg).
+- Class: cmd_question
+  Output: Create a ggplot object named p_base using mpg and map displ to x and hwy
+    to y. Do not add a geom yet.
+  CorrectAnswer: p_base <- ggplot(mpg, aes(x = displ, y = hwy))
+  AnswerTests: all_tests(plot_check(mappings = c(x = "displ", y = "hwy"), functions
+    = c("ggplot", "aes")), object_exists("p_base", "ggplot"))
+  Hint: Use p_base <- ggplot(mpg, aes(x = displ, y = hwy)).
+- Class: text
+  Output: A ggplot object can exist without a visible data layer. ggplot() records
+    the data and mappings; a geom determines what is drawn.
+- Class: cmd_question
+  Output: Add a point layer to p_base and save the result as p_points.
+  CorrectAnswer: p_points <- p_base + geom_point()
+  AnswerTests: all_tests(plot_check(geoms = "point", mappings = c(x = "displ", y =
+    "hwy"), functions = "geom_point"), object_exists("p_points", "ggplot"))
+  Hint: Use p_points <- p_base + geom_point().
+- Class: cmd_question
+  Output: Print p_points by entering its name.
+  CorrectAnswer: p_points
+  AnswerTests: all_tests(expr_any("p_points"), plot_check(geoms = "point", mappings
+    = c(x = "displ", y = "hwy")))
+  Hint: Enter p_points.
+- Class: figure
+  Output: The reference plot shows the same mapping with informative labels and a
+    minimal theme. Press Enter after viewing it.
+  Figure: reference_plot.R
+  FigureType: new
+- Class: mult_question
+  Output: In p_base + geom_point(), what does the plus sign do?
+  AnswerChoices: Adds a layer to a plot specification;Adds the x and y values;Combines
+    two data frames;Opens a graphics device
+  CorrectAnswer: Adds a layer to a plot specification
+  AnswerTests: value_is("Adds a layer to a plot specification")
+  Hint: The grammar builds a plot by adding components.
+- Class: text
+  Output: 'You have built the core pattern used throughout the course: ggplot(data,
+    aes(...)) + geom_...(). Next you will distinguish mapping a variable from setting
+    a constant.'

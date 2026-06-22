@@ -1,0 +1,75 @@
+- Class: meta
+  Course: Modern ggplot2
+  Lesson: Colour and Accessibility
+  Author: William Holmes
+  Type: Standard
+  Organization: Independent study
+  Version: 1.0.0
+- Class: text
+  Output: 'Colour can encode groups, ordered magnitude, or emphasis. The palette must
+    match the data type: qualitative for unordered categories, sequential for magnitude,
+    and diverging around a meaningful midpoint.'
+- Class: cmd_question
+  Output: Map continent to colour in the gap_2007 scatterplot and use scale_colour_viridis_d().
+  CorrectAnswer: ggplot(gap_2007, aes(gdpPercap, lifeExp, colour = continent)) + geom_point()
+    + scale_colour_viridis_d()
+  AnswerTests: all_tests(plot_check(geoms = "point", mappings = c(x = "gdpPercap",
+    y = "lifeExp", colour = "continent"), functions = "scale_colour_viridis_d"), scale_for("colour",
+    discrete = TRUE))
+  Hint: Add scale_colour_viridis_d().
+- Class: cmd_question
+  Output: Map population to colour and use the continuous viridis scale.
+  CorrectAnswer: ggplot(gap_2007, aes(gdpPercap, lifeExp, colour = pop)) + geom_point()
+    + scale_colour_viridis_c()
+  AnswerTests: all_tests(plot_check(geoms = "point", mappings = c(x = "gdpPercap",
+    y = "lifeExp", colour = "pop"), functions = "scale_colour_viridis_c"), scale_for("colour",
+    discrete = FALSE))
+  Hint: Add scale_colour_viridis_c().
+- Class: cmd_question
+  Output: Use a manual colour scale for drv with values 4 = "#0072B2", f = "#D55E00",
+    and r = "#009E73".
+  CorrectAnswer: ggplot(mpg, aes(displ, hwy, colour = drv)) + geom_point() + scale_colour_manual(values
+    = c("4" = "#0072B2", "f" = "#D55E00", "r" = "#009E73"))
+  AnswerTests: all_tests(plot_check(geoms = "point", mappings = c(x = "displ", y =
+    "hwy", colour = "drv"), functions = "scale_colour_manual"), scale_for("colour",
+    discrete = TRUE))
+  Hint: Add scale_colour_manual(values = c("4" = ..., "f" = ..., "r" = ...)).
+- Class: text
+  Output: Do not rely on colour alone when the distinction is important. Shape, linetype,
+    labels, or faceting can provide redundant cues.
+- Class: cmd_question
+  Output: Map drv to both colour and shape in the mpg scatterplot.
+  CorrectAnswer: ggplot(mpg, aes(displ, hwy, colour = drv, shape = drv)) + geom_point(size
+    = 2.5)
+  AnswerTests: all_tests(plot_check(geoms = "point", mappings = c(x = "displ", y =
+    "hwy", colour = "drv", shape = "drv")), layer_has("point", "size", 2.5))
+  Hint: Map both colour = drv and shape = drv.
+- Class: cmd_question
+  Output: Map population to point size in gap_2007 and constrain the displayed area
+    range to c(1, 10) with scale_size_area(max_size = 10).
+  CorrectAnswer: ggplot(gap_2007, aes(gdpPercap, lifeExp, size = pop)) + geom_point(alpha
+    = 0.6) + scale_size_area(max_size = 10)
+  AnswerTests: all_tests(plot_check(geoms = "point", mappings = c(x = "gdpPercap",
+    y = "lifeExp", size = "pop"), functions = "scale_size_area"), layer_has("point",
+    "alpha", 0.6), scale_for("size"))
+  Hint: Add scale_size_area(max_size = 10).
+- Class: mult_question
+  Output: Which palette type is appropriate for values with a meaningful neutral midpoint,
+    such as change around zero?
+  AnswerChoices: Diverging;Qualitative;Random;A single unsupported hue
+  CorrectAnswer: Diverging
+  AnswerTests: value_is("Diverging")
+  Hint: A diverging palette emphasizes two directions from a centre.
+- Class: cmd_question
+  Output: Map change to colour in change_data and use scale_colour_gradient2(midpoint
+    = 0, low = "#2166AC", mid = "white", high = "#B2182B").
+  CorrectAnswer: ggplot(change_data, aes(country, change, colour = change)) + geom_point(size
+    = 4) + scale_colour_gradient2(midpoint = 0, low = "#2166AC", mid = "white", high
+    = "#B2182B")
+  AnswerTests: all_tests(plot_check(geoms = "point", mappings = c(x = "country", y
+    = "change", colour = "change"), functions = "scale_colour_gradient2"), layer_has("point",
+    "size", 4), scale_for("colour", discrete = FALSE))
+  Hint: Add scale_colour_gradient2() with midpoint = 0 and the supplied colours.
+- Class: text
+  Output: Check plots in greyscale, use sufficient contrast, avoid excessive categories,
+    and make sure legends and labels state what colour represents.
